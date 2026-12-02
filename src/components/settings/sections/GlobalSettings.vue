@@ -157,6 +157,40 @@
                     </div>
                 </div>
 
+                <!-- 手动节点分组名前缀 -->
+                <div>
+                    <label
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 ml-1"
+                        >{{ t('settings.globalManualGroupPrefixSwitch') }}</label
+                    >
+                    <div class="relative">
+                        <select
+                            v-model="settings.defaultPrefixSettings.prependGroupName"
+                            class="w-full bg-gray-50 dark:bg-gray-800 border border-transparent dark:border-gray-700 misub-radius-md py-2 px-4 text-sm text-gray-900 dark:text-white focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:outline-none transition-all appearance-none"
+                        >
+                            <option
+                                v-for="option in prefixToggleOptions"
+                                :key="String(option.value)"
+                                :value="option.value"
+                            >
+                                {{ t(option.labelKey) }}
+                            </option>
+                        </select>
+                        <div
+                            class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-gray-500 dark:text-gray-400"
+                        >
+                            <svg
+                                class="w-3.5 h-3.5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 第二排：机场订阅前缀 与 节点国旗 EMOJI -->
                 <div>
                     <label
