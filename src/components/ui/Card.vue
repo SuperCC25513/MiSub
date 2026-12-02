@@ -239,7 +239,10 @@
     const nodeCacheInfo = computed(() => {
         if (props.misub?.enableNodeCache !== true) return null;
 
-        const raw = props.misub?.nodeCacheUpdatedAt;
+        // D1 persistence keeps snapshots outside the legacy KV node cache.
+        const persistenceReady = props.misub?.nodePersistenceState === 'ready';
+        const raw =
+            props.misub?.nodeCacheUpdatedAt || (persistenceReady ? props.misub?.lastUpdate : null);
         const date = raw ? new Date(raw) : null;
         if (!date || Number.isNaN(date.getTime())) {
             return {
@@ -256,7 +259,8 @@
         const displayTime = formatNodeCacheDisplayTime(date, now);
         const fullTime = formatFullDateTime(date);
         const rawCount = Number(props.misub?.nodeCacheCount);
-        const cachedCount = Number.isFinite(rawCount) && rawCount > 0 ? rawCount : 0;
+        const cachedCount =
+            rawCount > 0 ? rawCount : persistenceReady ? Number(props.misub?.nodeCount) || 0 : 0;
 
         return {
             hasCache: true,

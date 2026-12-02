@@ -186,6 +186,27 @@ describe('subscription protective node cache timestamp display', () => {
         );
     });
 
+    it('uses D1 snapshot time when legacy KV cache timestamp is absent', () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date(2026, 10, 25, 20, 0, 0));
+
+        const wrapper = mountCard(
+            makeSub(null, {
+                nodePersistenceState: 'ready',
+                lastUpdate: new Date(2026, 10, 25, 0, 0, 16).toISOString(),
+                nodeCount: 49,
+                nodeCacheCount: 0,
+            })
+        );
+
+        expect(wrapper.get('[data-testid="subscription-node-cache-value"]').text()).toBe(
+            '00:00:16'
+        );
+        expect(wrapper.get('[data-testid="subscription-node-cache-tooltip"]').text()).toContain(
+            '已缓存 49 个节点'
+        );
+    });
+
     it('renders empty cache fallback with muted dot and tooltip hint', () => {
         const zhWrapper = mountCard(makeSub(null), 'zh-CN');
         expect(zhWrapper.get('[data-testid="subscription-node-cache-time"]').text()).toContain(
