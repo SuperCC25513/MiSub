@@ -141,6 +141,9 @@ describe('Builtin template rule audit', () => {
             expect(findGroup(model, name), `missing group ${name}`).toBeTruthy();
         });
         expect(model.rules).toHaveLength(25);
+
+        const clash = yaml.load(renderClashFromTemplateModel(model));
+        expect(clash.rules.filter((rule) => rule.includes(',no-resolve'))).toHaveLength(5);
     });
 
     it('uses a consistent AI service group and United States region in ACL4SSR full', () => {

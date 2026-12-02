@@ -172,8 +172,10 @@ function mapRule(rule, ruleProviderMap) {
     if (type === 'MATCH' || type === 'FINAL') return `MATCH,${rule.policy}`;
     if (type === 'GEOIP') return `GEOIP,${rule.value || 'CN'},${rule.policy}`;
     if (type === 'RULE-SET') {
-        const providerName = ruleProviderMap.get(rule.value);
-        return `RULE-SET,${providerName || rule.value},${rule.policy}`;
+        const provider = ruleProviderMap.get(rule.value);
+        const providerName = provider?.name || rule.value;
+        const suffix = provider?.behavior === 'ipcidr' ? ',no-resolve' : '';
+        return `RULE-SET,${providerName},${rule.policy}${suffix}`;
     }
     return `${type},${rule.value},${rule.policy}`;
 }
@@ -217,12 +219,13 @@ export function renderClashFromTemplateModel(model, options = {}) {
         }
 
         const providerName = `${nameHint}_${providerCounter++}`;
-        ruleProviderMap.set(providerUrl, providerName);
+        const providerBehavior = getRuleProviderBehavior(providerUrl);
+        ruleProviderMap.set(providerUrl, { name: providerName, behavior: providerBehavior });
         const usesTextList = /\.(list|txt)$/i.test(providerUrl);
         const usesMrs = isMrsProviderUrl(providerUrl);
         ruleProviders[providerName] = {
             type: 'http',
-            behavior: getRuleProviderBehavior(providerUrl),
+            behavior: providerBehavior,
             url: providerUrl,
             path: `./ruleset/${providerName}.${usesTextList ? 'list' : usesMrs ? 'mrs' : 'yaml'}`,
             interval: 86400,
