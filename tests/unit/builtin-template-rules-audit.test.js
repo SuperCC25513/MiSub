@@ -49,13 +49,13 @@ const sampleProxies = [
     },
 ];
 
-function getOptimizedTemplateModel(templateId) {
+function getOptimizedTemplateModel(templateId, ruleLevel = 'std') {
     const template = getBuiltinTemplate(templateId);
     expect(template, `${templateId} should exist`).not.toBeNull();
 
     const model = parseIniTemplate(template.content, {
         proxies: sampleProxies,
-        ruleLevel: 'std',
+        ruleLevel,
     });
     return applySmartModelOptimizations(model);
 }
@@ -111,6 +111,32 @@ describe('Builtin template rule audit', () => {
         expect(aiGroup?.members).toContain('🇯🇵 日本节点');
         expect(aiGroup?.members).not.toContain('DIRECT');
         expect(aiGroup?.members).not.toContain('🇺🇲 美国节点');
+    });
+
+    it('exposes SubBoost standard as 14 groups plus the DNS exit with 21 rules', () => {
+        const model = getOptimizedTemplateModel('clash_subboost_standard', 'none');
+        const expectedGroups = [
+            '🚀 节点选择',
+            '⚡ 自动选择',
+            '🛑 广告拦截',
+            '🏠 私有网络',
+            '🔒 国内服务',
+            '🌍 非中国',
+            '🤖 AI 服务',
+            '📹 油管视频',
+            '🔍 谷歌服务',
+            'Ⓜ️ 微软服务',
+            '🍏 苹果服务',
+            '🐱 代码托管',
+            '📲 电报消息',
+            '🐟 漏网之鱼',
+        ];
+
+        expect(model.groups.filter((group) => group.name !== DNS_PROXY_GROUP)).toHaveLength(14);
+        expectedGroups.forEach((name) => {
+            expect(findGroup(model, name), `missing group ${name}`).toBeTruthy();
+        });
+        expect(model.rules).toHaveLength(21);
     });
 
     it('uses a consistent AI service group and United States region in ACL4SSR full', () => {

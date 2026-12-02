@@ -88,6 +88,18 @@ export const TRANSFORM_ASSETS = {
             descriptionKey: 'transformAssets.acl4ssrFull.description',
         },
         {
+            id: 4,
+            nameKey: 'transformAssets.subboostStandard.name',
+            url: 'builtin:clash_subboost_standard',
+            group: 'MiSub Builtin',
+            is_default: false,
+            sourceType: 'builtin-preset',
+            recommendedFor: ['clash', 'mihomo', 'clash-meta', 'singbox'],
+            compatibleClients: ['clash', 'mihomo', 'clash-meta', 'singbox'],
+            strategy: 'model-driven',
+            descriptionKey: 'transformAssets.subboostStandard.description',
+        },
+        {
             id: 101,
             nameKey: 'transformAssets.cmOnlineDefault.name',
             url: 'https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash/config/ACL4SSR_Online.ini',

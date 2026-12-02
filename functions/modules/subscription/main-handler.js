@@ -962,14 +962,21 @@ export async function handleMisubRequest(context) {
           )
         : globalTemplateUrl;
     const templateSource = resolveTemplateSource(templateUrl);
+    const builtinTemplate =
+        templateSource.kind === 'builtin' ? getBuiltinTemplate(templateSource.value) : null;
 
     // [逻辑统一] 规则等级：URL 参数 > 订阅组设置 > 全局设置 > 默认值 (std)
     // [重要变更] 如果使用了远程自定义配置 (templateSource.kind === 'remote')，则完全禁用内置等级 (强制为 none)
+    // exact 内置模板自带完整分组，跳过 AI/地区智能注入，避免改变模板作者定义的组结构。
     const resolvedProfileLevel = currentProfile?.ruleLevel || currentProfile?.clashRuleLevel || '';
     const resolvedGlobalLevel = config.ruleLevel || config.clashRuleLevel || 'std';
 
     let ruleLevel;
-    if (templateSource.kind === 'remote' || templateSource.kind === 'custom') {
+    if (
+        templateSource.kind === 'remote' ||
+        templateSource.kind === 'custom' ||
+        builtinTemplate?.exact === true
+    ) {
         ruleLevel = 'none';
     } else {
         ruleLevel =
