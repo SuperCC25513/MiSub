@@ -1573,7 +1573,7 @@ export const messages = {
             subboostStandard: {
                 name: 'SubBoost 标准版分流',
                 description:
-                    '复刻 SubBoost 标准版：14 个代理组、常用服务分流，适合想要简洁标准规则的用户。',
+                    '复刻 SubBoost 标准版：15 个业务组、常用服务分流，适合想要简洁标准规则的用户。',
             },
             cmOnlineDefault: {
                 name: 'CM_Online 默认版 识别港美地区(与Github同步)',
@@ -3589,7 +3589,7 @@ export const messages = {
             subboostStandard: {
                 name: 'SubBoost Standard Routing',
                 description:
-                    'A SubBoost Standard-style preset with 14 proxy groups and common service routing for users who prefer a compact standard rule set.',
+                    'A SubBoost Standard-style preset with 15 business groups and common service routing for users who prefer a compact standard rule set.',
             },
             cmOnlineDefault: {
                 name: 'CM_Online Default — detects HK/US regions (synced with GitHub)',

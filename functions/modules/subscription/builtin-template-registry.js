@@ -144,44 +144,49 @@ overwrite_original_rules=true`,
         target: 'clash',
         format: 'ini',
         exact: true,
-        description: '复刻 SubBoost 标准版：14 个代理组、常用服务分流和规则集。',
+        description: '复刻 SubBoost 标准版：15 个业务组、常用服务分流和 MetaCubeX 规则集。',
         content: `[custom]
-ruleset=🛑 广告拦截,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
-ruleset=🏠 私有网络,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
-ruleset=🏠 私有网络,[]IP-CIDR,192.168.0.0/16,no-resolve
-ruleset=🤖 AI 服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
-ruleset=🤖 AI 服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
-ruleset=🤖 AI 服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list
-ruleset=🔒 国内服务,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
-ruleset=🔒 国内服务,[]GEOIP,CN
-ruleset=🔒 国内服务,[]DOMAIN-SUFFIX,cn
-ruleset=📹 油管视频,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
-ruleset=🔍 谷歌服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list
-ruleset=Ⓜ️ 微软服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.list
-ruleset=Ⓜ️ 微软服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OneDrive/OneDrive.list
-ruleset=🍏 苹果服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
-ruleset=🍏 苹果服务,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloud/iCloud.list
-ruleset=🐱 代码托管,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.list
-ruleset=🐱 代码托管,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitLab/GitLab.list
-ruleset=🐱 代码托管,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Atlassian/Atlassian.list
-ruleset=📲 电报消息,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list
-ruleset=🌍 非中国,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+ruleset=🛑 广告拦截,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ads-all.mrs
+ruleset=🏠 私有网络,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs
+ruleset=🏠 私有网络,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs
+ruleset=🤖 AI 服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/openai.mrs
+ruleset=🤖 AI 服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/anthropic.mrs
+ruleset=🤖 AI 服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-chat-!cn.mrs
+ruleset=🔒 国内服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-cn.mrs
+ruleset=🔒 国内服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs
+ruleset=📹 油管视频,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs
+ruleset=🔍 谷歌服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs
+ruleset=🔍 谷歌服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs
+ruleset=📲 电报消息,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs
+ruleset=📲 电报消息,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs
+ruleset=🐱 代码托管,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/github.mrs
+ruleset=🐱 代码托管,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/gitlab.mrs
+ruleset=🐱 代码托管,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/atlassian.mrs
+ruleset=Ⓜ️ 微软服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft.mrs
+ruleset=Ⓜ️ 微软服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/onedrive.mrs
+ruleset=🍏 苹果服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple.mrs
+ruleset=🍏 苹果服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/icloud.mrs
+ruleset=🐦 推特/X,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/twitter.mrs
+ruleset=🐦 推特/X,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/twitter.mrs
+ruleset=🌍 非中国,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs
+ruleset=🔒 国内服务,https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs
 ruleset=🐟 漏网之鱼,[]FINAL
 
-custom_proxy_group=🚀 节点选择\`select\`[]⚡ 自动选择\`[]DIRECT
+custom_proxy_group=🚀 节点选择\`select\`.*\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
 custom_proxy_group=⚡ 自动选择\`url-test\`.*\`http://www.gstatic.com/generate_204\`300,,50
-custom_proxy_group=🛑 广告拦截\`select\`[]REJECT\`[]DIRECT
-custom_proxy_group=🏠 私有网络\`select\`[]DIRECT\`[]🚀 节点选择
-custom_proxy_group=🔒 国内服务\`select\`[]DIRECT\`[]🚀 节点选择
-custom_proxy_group=🌍 非中国\`select\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT
-custom_proxy_group=🤖 AI 服务\`select\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT
-custom_proxy_group=📹 油管视频\`select\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT
-custom_proxy_group=🔍 谷歌服务\`select\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT
-custom_proxy_group=Ⓜ️ 微软服务\`select\`[]DIRECT\`[]🚀 节点选择\`[]⚡ 自动选择
-custom_proxy_group=🍏 苹果服务\`select\`[]DIRECT\`[]🚀 节点选择\`[]⚡ 自动选择
-custom_proxy_group=🐱 代码托管\`select\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT
-custom_proxy_group=📲 电报消息\`select\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT
-custom_proxy_group=🐟 漏网之鱼\`select\`[]🚀 节点选择\`[]DIRECT
+custom_proxy_group=🛑 广告拦截\`select\`[]REJECT\`[]DIRECT\`[]🚀 节点选择
+custom_proxy_group=🤖 AI 服务\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=📹 油管视频\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=🔍 谷歌服务\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=Ⓜ️ 微软服务\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=🍏 苹果服务\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=📲 电报消息\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=🐦 推特/X\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=🐱 代码托管\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=🏠 私有网络\`select\`.*\`[]DIRECT\`[]REJECT\`[]🚀 节点选择\`[]⚡ 自动选择
+custom_proxy_group=🔒 国内服务\`select\`.*\`[]DIRECT\`[]REJECT\`[]🚀 节点选择\`[]⚡ 自动选择
+custom_proxy_group=🌍 非中国\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
+custom_proxy_group=🐟 漏网之鱼\`select\`.*\`[]🚀 节点选择\`[]⚡ 自动选择\`[]DIRECT\`[]REJECT
 
 enable_rule_generator=true
 overwrite_original_rules=true`,

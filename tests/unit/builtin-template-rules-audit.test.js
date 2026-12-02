@@ -113,7 +113,7 @@ describe('Builtin template rule audit', () => {
         expect(aiGroup?.members).not.toContain('🇺🇲 美国节点');
     });
 
-    it('exposes SubBoost standard as 14 groups plus the DNS exit with 21 rules', () => {
+    it('exposes SubBoost standard as 15 groups plus the DNS exit with 24 rule providers', () => {
         const model = getOptimizedTemplateModel('clash_subboost_standard', 'none');
         const expectedGroups = [
             '🚀 节点选择',
@@ -127,16 +127,20 @@ describe('Builtin template rule audit', () => {
             '🔍 谷歌服务',
             'Ⓜ️ 微软服务',
             '🍏 苹果服务',
-            '🐱 代码托管',
             '📲 电报消息',
+            '🐦 推特/X',
+            '🐱 代码托管',
+            '🏠 私有网络',
+            '🔒 国内服务',
+            '🌍 非中国',
             '🐟 漏网之鱼',
         ];
 
-        expect(model.groups.filter((group) => group.name !== DNS_PROXY_GROUP)).toHaveLength(14);
+        expect(model.groups.filter((group) => group.name !== DNS_PROXY_GROUP)).toHaveLength(15);
         expectedGroups.forEach((name) => {
             expect(findGroup(model, name), `missing group ${name}`).toBeTruthy();
         });
-        expect(model.rules).toHaveLength(21);
+        expect(model.rules).toHaveLength(25);
     });
 
     it('uses a consistent AI service group and United States region in ACL4SSR full', () => {
